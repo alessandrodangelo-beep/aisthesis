@@ -2528,6 +2528,80 @@ input::placeholder,
       }
     }
 
+
+    /* FOUNDER — natural photo proportions and independent editorial title */
+    .founder .founder-visual {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 62.5%) minmax(0, 37.5%);
+      align-items: stretch;
+      min-width: 0;
+      background: var(--brown);
+    }
+    .founder .founder-photo {
+      grid-column: 1 !important;
+      grid-row: 1 !important;
+      background: #d1ceca !important;
+      aspect-ratio: auto !important;
+      width: 100%;
+      min-height: 0 !important;
+      height: auto !important;
+      display: flex !important;
+      align-items: center;
+    }
+    .founder .founder-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    .founder-editorial-title {
+      position: absolute;
+      z-index: 2;
+      top: 6%;
+      left: 50%;
+      right: 1%;
+      margin: 0;
+      font-family: var(--font-didone, var(--didone));
+      font-weight: 400;
+      font-size: clamp(5rem, 9.65vw, 12rem);
+      line-height: .95;
+      letter-spacing: -.055em;
+      color: var(--text-cream);
+      pointer-events: none;
+    }
+    .founder-editorial-title span {
+      display: block;
+      white-space: nowrap;
+      background: linear-gradient(to right, var(--brown) 0%, var(--brown) 25.51%, var(--text-cream) 25.51%, var(--text-cream) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .founder-editorial-title span:first-child { padding-left: 25.51%; }
+    @media (min-width: 1181px) {
+      .founder .founder-visual { grid-column: 1; grid-row: 1; }
+      .founder .founder-copy { grid-column: 2 !important; grid-row: 1 !important; }
+    }
+    @media (max-width: 1180px) {
+      .founder .founder-visual { grid-column: 1; grid-row: auto; }
+      .founder-editorial-title { font-size: clamp(3.5rem, 12.8vw, 9rem); }
+    }
+    @media (max-width: 780px) {
+      .founder .founder-visual { display: block; }
+      .founder .founder-photo { background: transparent !important; }
+      .founder-editorial-title {
+        position: static;
+        padding: 36px 24px 0;
+        font-size: clamp(3.6rem, 14vw, 6rem);
+        line-height: .96;
+        letter-spacing: -.045em;
+      }
+      .founder-editorial-title span { display: inline; white-space: normal; background: none; -webkit-text-fill-color: currentColor; }
+      .founder-editorial-title span:first-child { padding-left: 0; }
+      .founder-editorial-title span + span::before { content: " "; }
+    }
+
   </style>
 </head>
 <body>
@@ -2634,7 +2708,10 @@ input::placeholder,
     <div class="brown-module-divider" aria-hidden="true"><span></span></div>
 
     <section class="founder" id="founder" aria-label="Founder">
-      <div class="founder-photo" aria-hidden="true"></div>
+      <div class="founder-visual">
+        <div class="founder-photo"><img src="founder-photo.webp" alt="Melania Molisse, founder di AISTHESIS" loading="lazy" /></div>
+        <h2 class="founder-editorial-title" aria-label="Who's that girl?"><span>Who's</span><span>that</span><span>girl?</span></h2>
+      </div>
       <div class="founder-copy">
         <div class="founder-text">
           <p>Sono Melania, designer e founder di AISTHESIS.</p>
