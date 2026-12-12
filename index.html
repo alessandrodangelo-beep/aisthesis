@@ -2612,43 +2612,76 @@ input::placeholder,
       .founder-editorial-title span + span::before { content: " "; }
     }
 
-    /* SELECTED PROJECTS — four equal cards, responsive */
+    /* SELECTED PROJECTS — horizontal carousel, original three-card dimensions */
+    .portfolio .portfolio-head {
+      position: relative;
+      padding-right: 116px;
+    }
+    .portfolio .portfolio-controls {
+      position: absolute;
+      right: 0;
+      top: 0;
+      display: flex;
+      gap: 12px;
+    }
+    .portfolio .portfolio-controls[hidden] { display: none; }
+    .portfolio .portfolio-arrow {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 1px solid var(--line-dark);
+      background: transparent;
+      color: var(--brown);
+      cursor: pointer;
+      transition: background .2s, border-color .2s, opacity .2s;
+    }
+    .portfolio .portfolio-arrow svg { width: 21px; height: 14px; }
+    .portfolio .portfolio-arrow:not(:disabled):hover {
+      background: var(--brown);
+      border-color: var(--brown);
+      color: var(--text-cream);
+    }
+    .portfolio .portfolio-arrow:disabled { opacity: .28; cursor: default; }
+    .portfolio .portfolio-arrow:focus-visible { outline: 1px solid var(--accent-brown); outline-offset: 3px; }
     .portfolio .portfolio-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      --project-gap: clamp(22px, 1.66vw, 34px);
+      display: grid;
+      grid-template-columns: none;
+      grid-template-rows: auto;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - 2 * var(--project-gap)) / 3);
+      gap: var(--project-gap) !important;
+      width: 100% !important;
+      max-width: 100% !important;
       align-items: stretch;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
     }
-    .portfolio .project-image {
-      height: auto;
-      aspect-ratio: 4 / 3 !important;
-    }
-    .portfolio .project-meta {
-      height: auto;
-      min-height: clamp(88px, 5.32vw, 109px);
-      padding-inline: clamp(14px, 1.25vw, 26px);
-      flex: 1 0 auto;
-    }
-    .portfolio .project-meta small {
-      letter-spacing: 0.22em;
-    }
-    .portfolio .project-card--unlinked {
-      cursor: default;
-    }
-    .portfolio .project-card--unlinked:hover .project-image img {
-      transform: none;
-      filter: none;
-    }
-    .portfolio .project-card--unlinked:hover .project-meta h3 {
-      opacity: 1;
-    }
+    .portfolio .portfolio-grid::-webkit-scrollbar { display: none; }
+    .portfolio .project-card { scroll-snap-align: start; }
+    .portfolio .project-card:focus-visible { outline-offset: -3px; }
+    .portfolio .project-card--unlinked { cursor: default; }
+    .portfolio .project-card--unlinked:hover .project-image img { transform: none; filter: none; }
+    .portfolio .project-card--unlinked:hover .project-meta h3 { opacity: 1; }
     @media (max-width: 1180px) {
-      .portfolio .portfolio-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .portfolio .portfolio-grid { grid-auto-columns: calc((100% - var(--project-gap)) / 2); }
+      .portfolio .project-meta { flex: 1 0 auto; }
     }
     @media (max-width: 700px) {
-      .portfolio .portfolio-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
+      .portfolio .portfolio-grid { --project-gap: 26px; grid-auto-columns: 100%; }
+      .portfolio .portfolio-head { padding-right: 90px; }
+      .portfolio .portfolio-controls { gap: 8px; }
+      .portfolio .portfolio-arrow { width: 36px; height: 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .portfolio .portfolio-grid { scroll-behavior: auto; }
+      .portfolio .portfolio-arrow { transition: none; }
     }
 
   </style>
@@ -2714,8 +2747,16 @@ input::placeholder,
         <div class="portfolio-head">
           <div class="section-label">Progetti selezionati</div>
           <div class="section-bar"></div>
+          <div class="portfolio-controls" aria-label="Navigazione progetti" hidden>
+            <button class="portfolio-arrow" type="button" data-project-prev aria-label="Progetto precedente" aria-controls="selected-projects-track" disabled>
+              <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M23 8H2M8 2L2 8l6 6"/></svg>
+            </button>
+            <button class="portfolio-arrow" type="button" data-project-next aria-label="Progetto successivo" aria-controls="selected-projects-track">
+              <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8h21M16 2l6 6-6 6"/></svg>
+            </button>
+          </div>
         </div>
-        <div class="portfolio-grid">
+        <div class="portfolio-grid" id="selected-projects-track" tabindex="0" role="group" aria-label="Progetti selezionati, elenco scorrevole">
           <a class="project-card" href="refuge-depoque.html" aria-label="Apri il progetto: Refuge d’Époque">
             <div class="project-image"><img src="progetti-1.webp" alt="Appartamento d'epoca a Milano" /></div>
             <div class="project-meta">
@@ -2875,6 +2916,46 @@ input::placeholder,
         }
       });
     });
+  </script>
+
+  <script>
+    // Selected projects — native scroll and snap, one card per click.
+    (() => {
+      const track = document.getElementById('selected-projects-track');
+      if (!track) return;
+      const section = track.closest('.portfolio');
+      const controls = section.querySelector('.portfolio-controls');
+      const prev = section.querySelector('[data-project-prev]');
+      const next = section.querySelector('[data-project-next]');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const update = () => {
+        const max = Math.max(0, track.scrollWidth - track.clientWidth);
+        controls.hidden = max <= 2;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= max - 2;
+      };
+      const move = (direction) => {
+        const first = track.querySelector('.project-card');
+        if (!first) return;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const step = first.getBoundingClientRect().width + gap;
+        const max = Math.max(0, track.scrollWidth - track.clientWidth);
+        const destination = Math.max(0, Math.min(max, Math.round(track.scrollLeft / step) * step + direction * step));
+        track.scrollTo({left: destination, behavior: reduced.matches ? 'instant' : 'smooth'});
+      };
+      prev.addEventListener('click', () => move(-1));
+      next.addEventListener('click', () => move(1));
+      track.addEventListener('scroll', update, {passive: true});
+      track.addEventListener('keydown', (event) => {
+        if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        move(event.key === 'ArrowRight' ? 1 : -1);
+      });
+      window.addEventListener('resize', update);
+      if ('ResizeObserver' in window) new ResizeObserver(update).observe(track);
+      if ('MutationObserver' in window) new MutationObserver(update).observe(track, {childList: true});
+      update();
+    })();
   </script>
 
 </body>
