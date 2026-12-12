@@ -2373,8 +2373,8 @@ input::placeholder,
     }
 
     .founder-text {
-      font-size: clamp(0.98rem, 0.98vw, 1.18rem) !important;
-      line-height: 1.42 !important;
+      font-size: clamp(1.16rem, 1.22vw, 1.46rem) !important;
+      line-height: 1.46 !important;
     }
 
     @media (min-width: 1181px) {
@@ -2579,6 +2579,10 @@ input::placeholder,
       -webkit-text-fill-color: transparent;
     }
     .founder-editorial-title span:first-child { padding-left: 25.51%; }
+    /* Preserve the full descender of the final line with gradient-clipped text. */
+    @media (min-width: 781px) {
+      .founder-editorial-title span:last-child { padding-bottom: .30em; }
+    }
     @media (min-width: 1181px) {
       .founder .founder-visual { grid-column: 1; grid-row: 1; }
       .founder .founder-copy { grid-column: 2 !important; grid-row: 1 !important; }
