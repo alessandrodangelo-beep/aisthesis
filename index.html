@@ -2612,6 +2612,45 @@ input::placeholder,
       .founder-editorial-title span + span::before { content: " "; }
     }
 
+    /* SELECTED PROJECTS — four equal cards, responsive */
+    .portfolio .portfolio-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: stretch;
+    }
+    .portfolio .project-image {
+      height: auto;
+      aspect-ratio: 4 / 3 !important;
+    }
+    .portfolio .project-meta {
+      height: auto;
+      min-height: clamp(88px, 5.32vw, 109px);
+      padding-inline: clamp(14px, 1.25vw, 26px);
+      flex: 1 0 auto;
+    }
+    .portfolio .project-meta small {
+      letter-spacing: 0.22em;
+    }
+    .portfolio .project-card--unlinked {
+      cursor: default;
+    }
+    .portfolio .project-card--unlinked:hover .project-image img {
+      transform: none;
+      filter: none;
+    }
+    .portfolio .project-card--unlinked:hover .project-meta h3 {
+      opacity: 1;
+    }
+    @media (max-width: 1180px) {
+      .portfolio .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 700px) {
+      .portfolio .portfolio-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2678,26 +2717,33 @@ input::placeholder,
         </div>
         <div class="portfolio-grid">
           <a class="project-card" href="refuge-depoque.html" aria-label="Apri il progetto: Refuge d’Époque">
-            <div class="project-image"><img src="progetti-left.webp" alt="Appartamento d'epoca a Milano" /></div>
+            <div class="project-image"><img src="progetti-1.webp" alt="Appartamento d'epoca a Milano" /></div>
             <div class="project-meta">
               <small>Milano · Residenziale · 2023</small>
               <h3>Refuge d’Époque</h3>
             </div>
           </a>
           <a class="project-card" href="portfolio.html" aria-label="Apri il portfolio: The Hub">
-            <div class="project-image"><img src="progetti-center.webp" alt="The Hub, progetto residenziale a Milano" /></div>
+            <div class="project-image"><img src="progetti-2.webp" alt="The Hub, progetto residenziale a Milano" /></div>
             <div class="project-meta">
               <small>Milano · Residenziale · 2022</small>
               <h3>The Hub</h3>
             </div>
           </a>
           <a class="project-card" href="portfolio.html" aria-label="Apri il portfolio: Casa Cashmere">
-            <div class="project-image"><img src="progetti-right.webp" alt="Casa Cashmere a Torino" /></div>
+            <div class="project-image"><img src="progetti-3.webp" alt="Casa Cashmere a Torino" /></div>
             <div class="project-meta">
               <small>Torino · Residenziale · 2024</small>
               <h3>Casa Cashmere</h3>
             </div>
           </a>
+          <article class="project-card project-card--unlinked">
+            <div class="project-image"><img src="progetti-4.webp" alt="The Sunday House, progetto residenziale a Monza" /></div>
+            <div class="project-meta">
+              <small>Monza · Residenziale · 2025</small>
+              <h3>The Sunday House</h3>
+            </div>
+          </article>
         </div>
       </div>
     </section>
