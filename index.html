@@ -2684,6 +2684,73 @@ input::placeholder,
       .portfolio .portfolio-arrow { transition: none; }
     }
 
+  
+    /* FOUNDER — smaller natural portrait, brown editorial breathing space */
+    .founder .founder-visual {
+      align-items: center;
+      padding-block: clamp(28px, 4vw, 72px);
+    }
+    .founder .founder-photo {
+      display: block !important;
+      align-self: center;
+      justify-self: end;
+      height: auto !important;
+      min-height: 0 !important;
+    }
+    .founder .founder-photo img {
+      width: 100%;
+      height: auto !important;
+      object-fit: contain;
+    }
+    @media (min-width: 1181px) {
+      .founder {
+        grid-template-columns: minmax(0, 64%) minmax(0, 36%) !important;
+      }
+      .founder .founder-visual {
+        grid-template-columns: minmax(0, 57.5%) minmax(0, 42.5%);
+      }
+      .founder .founder-photo { width: 89.13%; }
+      .founder-editorial-title {
+        top: 50%;
+        left: 45%;
+        right: 1%;
+        transform: translateY(-50%);
+        font-size: clamp(4.3rem, 8.1vw, 10rem);
+        --founder-title-split: 23.148148%;
+      }
+      .founder .founder-copy {
+        padding: clamp(48px, 4vw, 72px) clamp(32px, 3.2vw, 56px) !important;
+      }
+    }
+    @media (min-width: 781px) and (max-width: 1180px) {
+      .founder .founder-visual {
+        grid-template-columns: minmax(0, 52.875%) minmax(0, 47.125%);
+      }
+      .founder .founder-photo { width: 88.65248%; }
+      .founder-editorial-title {
+        top: 50%;
+        left: 43%;
+        right: 5%;
+        transform: translateY(-50%);
+        font-size: clamp(4rem, 10vw, 7.5rem);
+        --founder-title-split: 18.990385%;
+      }
+    }
+    @media (min-width: 781px) {
+      .founder-editorial-title span {
+        background: linear-gradient(to right, var(--brown) 0%, var(--brown) var(--founder-title-split), var(--text-cream) var(--founder-title-split), var(--text-cream) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+      .founder-editorial-title span:first-child { padding-left: var(--founder-title-split); }
+    }
+    @media (max-width: 780px) {
+      .founder .founder-visual { padding: 20px 0 0; }
+      .founder .founder-photo {
+        width: 75%;
+        margin: 0 auto;
+      }
+    }
   </style>
 </head>
 <body>
