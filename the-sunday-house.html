@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="The Sunday House — progetto residenziale, Monza, 2025." />
+  <title>The Sunday House — Selected Project</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --paper:#f3efeb;
+      --paper-2:#ece7e2;
+      --ink:#28231f;
+      --muted:#7d746d;
+      --line:rgba(40,35,31,.22);
+      --tabac:#67594E;
+      --brume:#D8D3CF;
+      --nuit:#28231F;
+      --sable:#A99B90;
+      --max:1440px;
+      --pad:clamp(22px,4vw,64px);
+      --display:"Cormorant Garamond","Didot",Georgia,serif;
+      --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--paper);
+      color:var(--ink);
+      font-family:var(--sans);
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    img{display:block;width:100%;height:100%;object-fit:cover}
+    a{color:inherit;text-decoration:none}
+    p{margin:0}
+    .wrap{width:min(var(--max),100%);margin:0 auto;padding-inline:var(--pad)}
+    .eyebrow{
+      font-size:11px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .display{
+      font-family:var(--display);
+      font-weight:400;
+      letter-spacing:-.03em;
+    }
+
+    /* Header — same visual system as index */
+    .site-header {
+      position: absolute;
+      inset: 0 0 auto 0;
+      z-index: 20;
+      padding-top: 28px;
+      color: #fcfbfa;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding-left: var(--pad);
+      padding-right: var(--pad);
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(240,236,228,0.48);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      width: clamp(96px, 8.2vw, 148px);
+      flex: 0 0 auto;
+      line-height: 0;
+    }
+
+    .site-logo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(20px, 3vw, 52px);
+      font-family: var(--sans);
+      font-size: clamp(0.68rem, 0.82vw, 0.82rem);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fcfbfa;
+    }
+
+    .nav a {
+      color: #fcfbfa;
+    }
+
+    /* Hero */
+    .hero{
+      min-height:100svh;
+      position:relative;
+      overflow:hidden;
+      background:#161310;
+    }
+    .hero-media{
+      position:absolute;
+      inset:0;
+    }
+    .hero-media img{
+      object-position:center center;
+      transform:scale(1.01);
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.02) 42%,rgba(0,0,0,.42));
+    }
+    .hero-copy{
+      position:absolute;
+      z-index:2;
+      left:var(--pad);
+      right:var(--pad);
+      bottom:clamp(34px,6vw,84px);
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      align-items:end;
+      gap:30px;
+      color:white;
+    }
+    .hero h1{
+      margin:0;
+      font-size:clamp(56px,10vw,150px);
+      line-height:.86;
+      max-width:1100px;
+    }
+    .hero-meta{
+      padding-bottom:8px;
+      text-align:right;
+      font-size:12px;
+      line-height:1.7;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    /* Overview */
+    .overview{
+      padding:clamp(90px,12vw,170px) 0;
+    }
+    .overview-grid{
+      display:grid;
+      grid-template-columns:.65fr 1.35fr;
+      gap:clamp(50px,9vw,150px);
+      align-items:start;
+    }
+    .overview h2{
+      margin:16px 0 0;
+      font-size:clamp(42px,5vw,78px);
+      line-height:.95;
+    }
+    .facts{
+      border-top:1px solid var(--line);
+    }
+    .fact{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      padding:18px 0;
+      border-bottom:1px solid var(--line);
+      font-size:14px;
+    }
+    .fact span:first-child{
+      color:var(--muted);
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+    }
+
+    /* Editorial sections */
+    .section{
+      padding:clamp(80px,10vw,150px) 0;
+    }
+    .section-dark{
+      background:var(--nuit);
+      color:#f4f0eb;
+    }
+    .split{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:clamp(32px,6vw,90px);
+      align-items:center;
+    }
+    .split.reverse .media{order:2}
+    .split.reverse .copy{order:1}
+    .copy{
+      max-width:610px;
+    }
+    .copy h2{
+      margin:14px 0 28px;
+      font-size:clamp(44px,6vw,86px);
+      line-height:.92;
+    }
+    .copy p{
+      font-size:clamp(16px,1.35vw,20px);
+      line-height:1.68;
+      color:inherit;
+      opacity:.9;
+    }
+    .copy p + p{margin-top:18px}
+    .media{
+      aspect-ratio:1/1;
+      overflow:hidden;
+    }
+
+    /* Moodboard */
+    .mood-head{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:end;
+      margin-bottom:50px;
+    }
+    .mood-head h2{
+      margin:0;
+      font-size:clamp(48px,6vw,88px);
+      line-height:.92;
+    }
+    .mood-head p{
+      max-width:590px;
+      justify-self:end;
+      font-size:16px;
+      line-height:1.65;
+      color:var(--muted);
+    }
+    .mood-grid{
+      display:grid;
+      grid-template-columns:1.35fr .65fr .65fr;
+      grid-template-rows:430px 280px;
+      gap:12px;
+    }
+    .mood-grid figure{
+      margin:0;
+      overflow:hidden;
+      background:var(--paper-2);
+    }
+    .mood-grid figure:first-child{grid-row:1 / 3}
+    .mood-grid figure:nth-child(2){grid-column:2 / 4}
+    .mood-grid img{transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+    .mood-grid figure:hover img{transform:scale(1.025)}
+
+    /* Spatial */
+    .spatial-intro{
+      display:grid;
+      grid-template-columns:.7fr 1.3fr;
+      gap:clamp(30px,7vw,100px);
+      margin-bottom:60px;
+    }
+    .spatial-intro h2{
+      margin:0;
+      font-size:clamp(48px,6vw,86px);
+      line-height:.92;
+    }
+    .spatial-intro p{
+      font-size:17px;
+      line-height:1.7;
+      max-width:700px;
+    }
+    .spatial-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    .spatial-grid figure{
+      margin:0;
+      aspect-ratio:1/1;
+      overflow:hidden;
+    }
+    .spatial-grid figure.wide{
+      grid-column:1 / 3;
+      aspect-ratio:2.05/1;
+    }
+
+    /* Palette */
+    .palette{
+      padding:clamp(95px,11vw,160px) 0;
+      background:#e9e3de;
+    }
+    .palette-head{
+      display:flex;
+      justify-content:space-between;
+      gap:40px;
+      align-items:end;
+      margin-bottom:50px;
+    }
+    .palette-head h2{
+      margin:0;
+      font-size:clamp(48px,6vw,82px);
+      line-height:.92;
+    }
+    .palette-head p{
+      max-width:600px;
+      font-size:15px;
+      line-height:1.65;
+      color:var(--muted);
+    }
+    .swatches{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+    }
+    .swatch{
+      min-height:270px;
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      border:1px solid rgba(255,255,255,.35);
+    }
+    .swatch-name{
+      font-size:11px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+    .swatch-code{
+      font-family:var(--display);
+      font-size:18px;
+    }
+
+    /* Materials */
+    .materials{
+      padding:clamp(95px,11vw,160px) 0;
+    }
+    .materials-layout{
+      display:grid;
+      grid-template-columns:.65fr 1.35fr;
+      gap:clamp(40px,8vw,120px);
+    }
+    .materials h2{
+      margin:10px 0 24px;
+      font-size:clamp(48px,6vw,82px);
+      line-height:.92;
+    }
+    .materials-copy{
+      font-size:16px;
+      line-height:1.72;
+      color:var(--muted);
+      max-width:520px;
+    }
+    .material-list{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      border-top:1px solid var(--line);
+    }
+    .material{
+      padding:24px 0;
+      border-bottom:1px solid var(--line);
+      font-size:14px;
+    }
+    .material:nth-child(odd){padding-right:24px}
+    .material:nth-child(even){
+      padding-left:24px;
+      border-left:1px solid var(--line);
+    }
+    .material small{
+      display:block;
+      margin-top:5px;
+      color:var(--muted);
+      font-size:11px;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+    }
+
+    /* Detail strip */
+    .detail-strip{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:0;
+      background:#111;
+    }
+    .detail-strip figure{
+      margin:0;
+      aspect-ratio:1/1.02;
+      overflow:hidden;
+    }
+
+    /* Gallery */
+    .gallery{
+      padding:12px;
+      background:var(--paper);
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:12px;
+    }
+    .gallery figure{
+      margin:0;
+      overflow:hidden;
+      min-height:380px;
+      background:var(--paper-2);
+    }
+    .gallery .g1{grid-column:span 7}
+    .gallery .g2{grid-column:span 5}
+    .gallery .g3{grid-column:span 4}
+    .gallery .g4{grid-column:span 8}
+    .gallery .g5{grid-column:span 5}
+    .gallery .g6{grid-column:span 7}
+
+    /* Closing */
+    .closing{
+      position:relative;
+      min-height:90svh;
+      overflow:hidden;
+      background:#111;
+    }
+    .closing img{
+      position:absolute;
+      inset:0;
+      object-position:center;
+    }
+    .closing::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.45));
+    }
+    .closing-copy{
+      position:absolute;
+      z-index:2;
+      left:var(--pad);
+      right:var(--pad);
+      bottom:var(--pad);
+      color:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:40px;
+    }
+    .closing-copy h2{
+      margin:0;
+      font-size:clamp(56px,9vw,135px);
+      line-height:.85;
+      max-width:900px;
+    }
+    .closing-copy p{
+      max-width:360px;
+      font-size:14px;
+      line-height:1.6;
+      opacity:.86;
+    }
+
+    footer{
+      padding:26px var(--pad);
+      background:#24110d;
+      color:#cfc3bc;
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      font-size:10px;
+      letter-spacing:.13em;
+      text-transform:uppercase;
+    }
+
+    /* Reveal */
+    .reveal{
+      opacity:0;
+      transform:translateY(22px);
+      transition:opacity .9s ease,transform .9s cubic-bezier(.2,.6,.2,1);
+    }
+    .reveal.in{
+      opacity:1;
+      transform:none;
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .reveal{opacity:1;transform:none;transition:none}
+      .mood-grid img{transition:none}
+    }
+
+    @media(max-width:900px){
+      .hero-copy,
+      .overview-grid,
+      .split,
+      .mood-head,
+      .spatial-intro,
+      .materials-layout{
+        grid-template-columns:1fr;
+      }
+      .hero-copy{align-items:end}
+      .hero-meta{text-align:left}
+      .split.reverse .media,
+      .split.reverse .copy{order:initial}
+      .mood-grid{
+        grid-template-columns:1fr 1fr;
+        grid-template-rows:430px 300px;
+      }
+      .mood-grid figure:first-child{grid-column:1 / 3;grid-row:auto}
+      .mood-grid figure:nth-child(2){grid-column:auto}
+      .swatches{grid-template-columns:1fr 1fr}
+      .detail-strip{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+      .gallery figure,
+      .gallery .g1,.gallery .g2,.gallery .g3,.gallery .g4,.gallery .g5,.gallery .g6{
+        grid-column:auto;
+        min-height:auto;
+        aspect-ratio:1/1;
+      }
+      .closing-copy{
+        display:block;
+      }
+      .closing-copy p{margin-top:22px}
+    }
+
+    @media(max-width:560px){
+      .site-header{height:58px}
+      .hero{min-height:88svh}
+      .hero h1{font-size:clamp(52px,17vw,82px)}
+      .fact{grid-template-columns:.8fr 1.2fr}
+      .mood-grid{display:grid;grid-template-columns:1fr;grid-template-rows:auto}
+      .mood-grid figure,
+      .mood-grid figure:first-child,
+      .mood-grid figure:nth-child(2){
+        grid-column:auto;
+        grid-row:auto;
+        aspect-ratio:1/1;
+      }
+      .swatches{grid-template-columns:1fr}
+      .swatch{min-height:190px}
+      .spatial-grid{grid-template-columns:1fr}
+      .spatial-grid figure.wide{grid-column:auto;aspect-ratio:1/1}
+      .material-list{grid-template-columns:1fr}
+      .material:nth-child(odd),
+      .material:nth-child(even){
+        padding:20px 0;
+        border-left:0;
+      }
+      footer{flex-direction:column}
+    }
+
+    /* Header responsive — same behaviour as index */
+    @media(max-width:780px){
+      .site-header {
+        padding-top: 18px;
+      }
+
+      .header-inner {
+        padding-left: 16px;
+        padding-right: 16px;
+        padding-bottom: 12px;
+        gap: 18px;
+      }
+
+      .site-logo {
+        width: clamp(82px, 21vw, 106px);
+      }
+
+      .nav {
+        width: auto;
+        flex: 1 1 auto;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 0;
+        font-size: clamp(0.58rem, 2.55vw, 0.70rem);
+        letter-spacing: 0.105em;
+        white-space: nowrap;
+      }
+    }
+
+    @media(max-width:390px){
+      .nav {
+        font-size: clamp(0.54rem, 2.45vw, 0.64rem);
+        letter-spacing: 0.08em;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+  <header class="site-header" aria-label="Navigazione principale">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html#top" aria-label="AISTHESIS home">
+        <img src="aisthesis-wordmark-nav.png" alt="AISTHESIS" />
+      </a>
+      <nav class="nav" aria-label="Menu principale">
+        <a href="index.html#top">HOME</a>
+        <a href="index.html#founder">ABOUT</a>
+        <a href="portfolio.html">PROGETTI</a>
+        <a href="index.html#contatti">CONTATTI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="project-title">
+      <div class="hero-media">
+        <img src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-01.png" alt="Living e zona pranzo con opere d’arte e libreria" />
+      </div>
+      <div class="hero-copy">
+        <h1 id="project-title" class="display">The Sunday<br>House</h1>
+        <div class="hero-meta">
+          Residenziale<br />
+          Monza<br />
+          2025
+        </div>
+      </div>
+    </section>
+
+    <section class="overview">
+      <div class="wrap overview-grid reveal">
+        <div>
+          <div class="eyebrow">Project overview</div>
+          <h2 class="display">Il valore<br />del tempo.</h2>
+        </div>
+        <div class="facts" aria-label="Informazioni progetto">
+          <div class="fact"><span>Tipologia</span><span>Residenziale</span></div>
+          <div class="fact"><span>Luogo</span><span>Monza</span></div>
+          <div class="fact"><span>Anno</span><span>2025</span></div>
+          <div class="fact"><span>Progetto</span><span>The Sunday House</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark">
+      <div class="wrap split reveal">
+        <div class="media">
+          <img loading="lazy" src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-02.png" alt="Vista della zona giorno con cucina a isola e arredi di design" />
+        </div>
+        <div class="copy">
+          <div class="eyebrow">Concept development</div>
+          <h2 class="display">Una casa<br />da vivere.</h2>
+          <p>The Sunday House nasce dal desiderio di restituire all’abitare il valore del tempo. Un progetto ispirato alla naturalezza dei gesti quotidiani, alla convivialità e a quella particolare dimensione di libertà che appartiene alle domeniche trascorse a casa.</p>
+          <p>Il linguaggio progettuale intreccia riferimenti al design del Novecento, dettagli di memoria classica e una sensibilità contemporanea, dando forma a interni dall’identità personale e stratificata. Gli oggetti e gli arredi partecipano alla costruzione di un racconto domestico autentico, lontano da ogni formalismo.</p>
+          <p>L’eleganza risiede nella spontaneità delle composizioni, nella qualità delle materie e nella capacità dello spazio di accogliere la vita senza condizionarla. Una casa pensata per essere vissuta, non semplicemente osservata.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="mood-head reveal">
+          <h2 class="display">Moodboard</h2>
+          <p>Una casa prende vita nei momenti che custodisce. Le conversazioni che si allungano, i gesti spontanei, il piacere di ritrovarsi senza un’occasione precisa. Gli ambienti si aprono, le distanze si accorciano, ogni angolo diventa un invito a sentirsi parte di qualcosa. Un’eleganza mai ostentata, capace di lasciare spazio alla vita, perché il vero lusso è sentirsi a casa, insieme.</p>
+        </div>
+
+        <div class="mood-grid reveal">
+          <figure><img loading="lazy" src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-03.png" alt="Tavolo rotondo e sedie in paglia di Vienna" /></figure>
+          <figure><img loading="lazy" src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-04.png" alt="Dettaglio della testiera e delle lampade orientabili" /></figure>
+          <figure><img loading="lazy" src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-05.png" alt="Dettaglio del lavabo, del marmo e degli accessori" /></figure>
+          <figure><img loading="lazy" src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-06.png" alt="Tavolo color terracotta e sedute della terrazza" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="spatial-intro reveal">
+          <h2 class="display">Spatial<br />layout</h2>
+          <p>Il percorso fotografico attraversa il living, la zona pranzo e la cucina, prosegue nella camera da letto e nel bagno e si apre sulla terrazza, pensata per la convivialità.</p>
+        </div>
+
+        <div class="spatial-grid reveal">
+          <figure><img loading="lazy" src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-07.png" alt="Vista dall’ingresso verso la zona pranzo" /></figure>
+          <figure><img loading="lazy" src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-08.png" alt="Cucina con isola e lampadario nero" /></figure>
+          <figure class="wide"><img loading="lazy" src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-09.png" alt="Isola della cucina e sgabelli" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="palette">
+      <div class="wrap">
+        <div class="palette-head reveal">
+          <h2 class="display">Color palette</h2>
+          <p>La palette cromatica trae ispirazione dall’immaginario della domenica italiana, reinterpretandone i rituali, le atmosfere e la memoria visiva attraverso una sensibilità contemporanea. Il candore delle tovaglie, le sfumature ambrate degli interni, il verde delle persiane e i riflessi rosati della terracotta compongono un racconto cromatico intimo e stratificato. Tonalità desaturate e accenti materici restituiscono una percezione autentica dell’abitare, in cui il colore diventa custode della memoria e interprete di un’eleganza quotidiana.</p>
+        </div>
+
+        <div class="swatches reveal">
+          <div class="swatch" style="background:#E7E1D5;color:#28231F">
+            <div class="swatch-name">Luce Domestica</div>
+            <div class="swatch-code">#E7E1D5</div>
+          </div>
+          <div class="swatch" style="background:#B7A58D;color:#28231F">
+            <div class="swatch-name">Memoria Ambrata</div>
+            <div class="swatch-code">#B7A58D</div>
+          </div>
+          <div class="swatch" style="background:#727765;color:#FFFFFF">
+            <div class="swatch-name">Verde di Corte</div>
+            <div class="swatch-code">#727765</div>
+          </div>
+          <div class="swatch" style="background:#A36B54;color:#FFFFFF">
+            <div class="swatch-name">Argilla Rosata</div>
+            <div class="swatch-code">#A36B54</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="materials">
+      <div class="wrap materials-layout reveal">
+        <div>
+          <div class="eyebrow">Material palette</div>
+          <h2 class="display">Materia<br />e memoria.</h2>
+          <p class="materials-copy">La ricerca materica di The Sunday House affonda le proprie radici nella cultura dell’abitare italiano del secondo Novecento, reinterpretandone il patrimonio estetico attraverso una sensibilità contemporanea. Il calore del rovere, le venature del marmo e la naturalezza del lino dialogano con la geometria della paglia di Vienna e la luminosità delle superfici cromate, espressioni di una consolidata cultura del design. Il laccato verde salvia rievoca le cromie della tradizione domestica, mentre gli intrecci color terracotta accompagnano il passaggio verso gli spazi all’aperto. Ne emerge una composizione materica stratificata, in cui superfici, texture e finiture appartenenti a linguaggi differenti convivono con naturalezza. La raffinatezza si esprime nella qualità degli accostamenti, nell’equilibrio dei contrasti e nella capacità della materia di evocare un senso di familiarità e appartenenza.</p>
+        </div>
+
+        <div class="material-list" aria-label="Materiali principali">
+          <div class="material">Rovere<small>Naturale</small></div>
+          <div class="material">Marmo<small>Calacatta</small></div>
+          <div class="material">Laccato<small>Tortora</small></div>
+          <div class="material">Acciaio<small>Satinato</small></div>
+          <div class="material">Laccato<small>Salvia</small></div>
+          <div class="material">Lino<small>Grezzo</small></div>
+          <div class="material">Paglia<small>Di Vienna</small></div>
+          <div class="material">Acciaio satinato<small>Terracotta</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-strip" aria-label="Dettagli materiali">
+      <figure><img loading="lazy" src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-10.png" alt="Mobile bagno verde salvia e specchi" /></figure>
+      <figure><img loading="lazy" src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-11.png" alt="Seduta da esterno con struttura terracotta" /></figure>
+      <figure><img loading="lazy" src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-12.png" alt="Lino e luce naturale nella camera da letto" /></figure>
+    </section>
+
+    <section class="gallery" aria-label="Galleria progetto">
+      <figure class="g1"><img loading="lazy" src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-13.png" alt="Camera da letto con armadiatura e arredi chiari" /></figure>
+      <figure class="g2"><img loading="lazy" src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-14.png" alt="Vista del bagno con laccato salvia, marmo e tende" /></figure>
+      <figure class="g3"><img loading="lazy" src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-15.png" alt="Camera con lampada a sospensione e arredi del Novecento" /></figure>
+      <figure class="g4"><img loading="lazy" src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-16.png" alt="Terrazza arredata per la convivialità" /></figure>
+    </section>
+
+    <section class="closing">
+      <img loading="lazy" src="immagini%20the%20sunday%20house/3DGA-C-THE-SUNDAY-HOUSE-17.png" alt="Terrazza di The Sunday House al tramonto" />
+      <div class="closing-copy reveal">
+        <h2 class="display">The Sunday<br />House</h2>
+        <p>Una casa pensata per essere vissuta, non semplicemente osservata.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Selected Projects</span>
+    <span>The Sunday House · Monza · 2025</span>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
